@@ -85,6 +85,21 @@ input[type=range]::-moz-range-track{height:6px;background:linear-gradient(to rig
 input[type=range]::-moz-range-thumb{width:12px;height:18px;background:var(--amber);border:none;border-radius:3px}
 footer{padding:17px 3px 0;gap:8px;color:#a9ad9f}
 .spec{letter-spacing:1px;white-space:nowrap}
+.pro-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+button[data-lock]{height:33px;padding:0 9px;font:600 12px "Segoe UI",Arial,sans-serif;gap:6px;color:#d8dacd;background:linear-gradient(#2d2f2b,#242522);border:1px dashed #696452;box-shadow:none;justify-content:flex-start}
+button[data-lock]:not(:disabled):hover{filter:none;border-style:solid;border-color:var(--amber);color:var(--ivory);background:#383226}
+button[data-lock] svg{width:13px;height:13px;color:var(--amber);flex:none}
+.pro-tag{margin-left:auto;font:700 9px/1 var(--mono);letter-spacing:.6px;padding:2px 4px;border-radius:3px;color:#231b10;background:var(--amber)}
+#exportToast{position:fixed;bottom:18px;right:18px;width:min(390px,calc(100vw - 28px));padding:13px 15px;background:#262825;border:1px solid #806138;border-radius:10px;box-shadow:0 12px 36px #000a;z-index:8;font-size:13px;line-height:1.45;color:var(--ivory)}
+#exportToast .toast-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+#exportToast strong{color:var(--mint);font:700 12.5px var(--mono)}
+#exportToast p{margin:0 0 9px;color:#d5d7cd;font-size:12.5px;line-height:1.45}
+#exportToast .toast-links{display:flex;flex-wrap:wrap;gap:8px}
+#exportToast .toast-links a{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:6px 10px;border-radius:6px;text-decoration:none}
+#exportToast .toast-links a.cta-bundle{background:linear-gradient(#ffc66d,#ffab3d);color:#231b10}
+#exportToast .toast-links a.cta-single{background:#343632;color:var(--ivory);border:1px solid #5a5c54}
+#exportToast .toast-close{height:24px;width:24px;padding:0;border:0;background:transparent;box-shadow:none;color:var(--muted);font-size:18px;line-height:1}
+#exportToast .toast-close:hover{color:var(--ivory)}
 dialog{margin:auto;max-width:min(450px,92vw);padding:28px;background:#282a26;border:1px solid #53564e;border-radius:12px;color:var(--ivory);box-shadow:0 16px 120px #000a}
 dialog::backdrop{background:#090b09bf}
 .close{position:absolute;right:12px;top:12px;width:32px;height:32px;font-size:21px;padding:0}
@@ -140,6 +155,7 @@ p b{color:var(--amber)}
  #sliders{grid-template-columns:1fr;padding-top:0}
  #sliders>div{border-right:0;border-bottom:1px solid var(--line);padding:12px 0;gap:12px}
  #sliders>div:last-child{padding-bottom:0}
+ .pro-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
  footer{align-items:flex-start;flex-direction:column;font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){button{transition:none}}
@@ -175,6 +191,12 @@ p b{color:var(--amber)}
     <section class="case edit pane" id="synth">
       <div class="rail"><h2>Waveform</h2><div id="waves"></div></div>
       <div id="sliders"></div>
+      <div class="pro-strip">
+        <button type="button" data-lock title="Unlock the 8-step retro sequencer in Full Edition"><span class="pro-ico"></span>8-Step Sequencer<span class="pro-tag">PRO</span></button>
+        <button type="button" data-lock title="Unlock 32 Standard / 64 Studio WAV packs in Full Edition"><span class="pro-ico"></span>32–64 WAV Pack<span class="pro-tag">PRO</span></button>
+        <button type="button" data-lock title="Save and load custom sound banks in Full Edition"><span class="pro-ico"></span>Custom Banks<span class="pro-tag">PRO</span></button>
+        <button type="button" data-lock title="Export game audio manifests in Full Edition"><span class="pro-ico"></span>Audio Manifest<span class="pro-tag">PRO</span></button>
+      </div>
     </section>
     <dialog id="offer">
 <button class="close" aria-label="Close editions">&times;</button>
@@ -189,6 +211,14 @@ p b{color:var(--amber)}
   </section>
 </div>
 <footer><span id="notice" role="status">Choose a sound or press Space to play.</span><span class="spec">44.1 kHz &nbsp; / &nbsp; 16-BIT &nbsp; / &nbsp; MONO</span></footer>
+<div id="exportToast" role="status" aria-live="polite" hidden>
+  <div class="toast-head"><strong id="exportToastTitle">WAV saved</strong><button type="button" class="toast-close" id="exportToastClose" aria-label="Dismiss upgrade tip">&times;</button></div>
+  <p>Winter Sale 2026 ends Jan 5, 2027. Unlock the 8-step sequencer, 32–64 WAV packs &amp; audio manifests:</p>
+  <div class="toast-links">
+    <a class="cta-bundle" href="https://itch.io/s/249281/winter-sale-2026" target="_blank" rel="noopener noreferrer">3-in-1 Bundle $15 (-50%) &#8599;</a>
+    <a class="cta-single" href="https://relaycraftstudio.gumroad.com/l/retro-sfx-synth-studio/ICEBREAK40?utm_source=github_pages&amp;utm_medium=webapp&amp;utm_campaign=icebreak_7d" target="_blank" rel="noopener noreferrer">Gumroad $7.20 (-40%) &#8599;</a>
+  </div>
+</div>
 </main>
 <dialog id="guide">
 <button class="close" aria-label="Close help">&times;</button>
@@ -348,7 +378,8 @@ const symbols={
   play:'M6 4L20 12 6 20Z',mutate:'M4 5h3c5 0 5 14 10 14h4m-4-4 4 4-4 4 M4 19h3q2 0 4-4m3-6q2-4 4-4h3m-4-4 4 4-4 4',
   undo:'M8 4 3 9l5 5M4 9h10a6 6 0 0 1 0 12H9',download:'M12 3V15m-5-5 5 5 5-5M4 15v5h16v-5',
   square:'M1 18V6h11v12h11V6',sawtooth:'M1 18 12 6v12L23 6v12',triangle:'M1 17 7 6l10 12 6-11',
-  sine:'M1 12C5-8 9 12 12 12S19 32 23 12', noise:'M1 12l2 3 3-10 3 15 3-11 3 7 3-12 2 12 3-5'
+  sine:'M1 12C5-8 9 12 12 12S19 32 23 12', noise:'M1 12l2 3 3-10 3 15 3-11 3 7 3-12 2 12 3-5',
+  lock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3'
 };
 function icon(id){
   return vector('0 0 24 24','<path d="'+symbols[id]+'" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="'+(id==='play'?'currentColor':'none')+'"/>');
@@ -358,7 +389,7 @@ const rules=schema.properties, waves=rules.wave.enum, categories=rules.category.
 const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
 const stem=p=>p.name.trim().toLowerCase().replace(/ +/g,'-');
 const say=s=>$('notice').textContent=s;
-let current=presets[0], historyStack=[], visible=[], pcm, context, source, animation=0, editStart;
+let current=presets[0], historyStack=[], visible=[], pcm, context, source, animation=0, editStart, toastTimer;
 let loopIndicator=()=>{}, changed=()=>{};
 function render(p){
   const count=Math.round(rate*p.duration), a=new Int16Array(count);
@@ -398,6 +429,10 @@ function save(name,data,type){
   a.download=name;a.href=URL.createObjectURL(new Blob([data],{type}));
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
   say('Saved '+name);
+  $('exportToastTitle').textContent='Saved '+name;
+  $('exportToast').hidden=false;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>$('exportToast').hidden=true,10000);
 }
 function peak(a,from=0,end=a.length){
   let m=0;
@@ -548,6 +583,10 @@ $('play').onclick=()=>play();
 $('download').onclick=()=>save(stem(current)+'.wav',wav(pcm),'audio/wav');
 $('help').onclick=()=>$('guide').showModal();
 if($('upgrade'))$('upgrade').onclick=()=>$('offer').showModal();
+document.querySelectorAll('.pro-ico').forEach(el=>el.outerHTML=icon('lock'));
+document.querySelectorAll('[data-lock]').forEach(el=>el.onclick=()=>$('offer').showModal());
+$('exportToastClose').onclick=()=>$('exportToast').hidden=true;
+$('offer').addEventListener('click',e=>{if(e.target===$('offer'))$('offer').close()});
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.addEventListener('keydown',e=>{
   if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]')||e.target.matches('input,select,textarea'))return;
